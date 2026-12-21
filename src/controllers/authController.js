@@ -104,3 +104,13 @@ export async function login(req, res) {
     },
   });
 }
+
+export async function me(req, res) {
+  const user = await User.findById(req.user.id).select("-passwordHash");
+
+  if (!user) {
+    return res.status(404).json({ error: "User not found" });
+  }
+
+  res.json(user);
+}
